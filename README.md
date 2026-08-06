@@ -80,4 +80,4 @@ a? = a|ε
 
 ## Video
 
-**Colocar aquí el enlace del video.**
+[**Ver video**](https://youtu.be/VEmBa_W4A3U)
