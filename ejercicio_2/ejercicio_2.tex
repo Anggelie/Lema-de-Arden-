@@ -1,0 +1,356 @@
+\documentclass[12pt]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4cm}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+
+    {\Large\textbf{Universidad del Valle de Guatemala}\par}
+    \vspace{0.25cm}
+    {\large Facultad de Ingeniería\par}
+    {\large Ingeniería en Ciencia de la Computación y\par}
+    {\large Tecnologías de la Información\par}
+
+    \vspace{2.5cm}
+
+    {\Huge\textbf{Laboratorio No. 3}\par}
+    \vspace{0.5cm}
+    {\LARGE Ejercicio No. 2\par}
+    \vspace{0.3cm}
+    {\LARGE Lema de Arden\par}
+
+    \vfill
+
+    {\large\textbf{Integrantes}\par}
+    \vspace{0.7cm}
+
+    \begin{tabular}{c}
+        Anggelie Lizeth Velásquez Asencio -- 221181 \\[0.35cm]
+        Biancka Mery Alessandra Raxón Ajcuc -- 24960 \\[0.35cm]
+        Diana Alejandra Sosa Pereira -- 241040
+    \end{tabular}
+
+    \vfill
+
+    {\large Guatemala, agosto de 2026\par}
+\end{titlepage}
+
+\section*{Ejercicio No. 2: Lema de Arden}
+
+Sea $R_i$ la expresión regular que representa las cadenas que permiten
+llegar desde el estado inicial hasta el estado $q_i$.
+
+El Lema de Arden establece:
+
+\[
+R=Q+RP
+\quad\Longrightarrow\quad
+R=QP^*,
+\]
+
+siempre que $\varepsilon\notin P$.
+
+\subsection*{1. Primer bloque}
+
+Para el estado inicial:
+
+\[
+R_0=\varepsilon.
+\]
+
+Las ecuaciones del primer bloque son:
+
+\[
+R_1=R_0\varepsilon,
+\qquad
+R_2=R_1 0,
+\]
+
+\[
+R_3=R_0\varepsilon,
+\qquad
+R_4=R_3\varepsilon.
+\]
+
+El estado $q_5$ se alcanza desde $q_2$ o desde $q_4$:
+
+\[
+R_5=R_2\varepsilon+R_4\varepsilon.
+\]
+
+Sustituyendo:
+
+\[
+R_1=\varepsilon,
+\qquad
+R_2=0,
+\qquad
+R_3=\varepsilon,
+\qquad
+R_4=\varepsilon.
+\]
+
+Por lo tanto:
+
+\[
+R_5=0+\varepsilon.
+\]
+
+Así, el primer bloque representa:
+
+\[
+\boxed{R_5=(0\mid\varepsilon)=0?}
+\]
+
+\subsection*{2. Segundo bloque}
+
+Desde $q_5$ se llega a $q_6$ mediante $\varepsilon$:
+
+\[
+R_6=R_5\varepsilon=0+\varepsilon.
+\]
+
+En la rama superior:
+
+\[
+R_7=R_6\varepsilon,
+\qquad
+R_8=R_7 1.
+\]
+
+Por lo tanto:
+
+\[
+R_7=0+\varepsilon,
+\qquad
+R_8=(0+\varepsilon)1.
+\]
+
+En la otra rama:
+
+\[
+R_9=R_6\varepsilon,
+\qquad
+R_{10}=R_9\varepsilon.
+\]
+
+Entonces:
+
+\[
+R_9=0+\varepsilon,
+\qquad
+R_{10}=0+\varepsilon.
+\]
+
+Ambas ramas llegan a $q_{11}$:
+
+\[
+R_{11}=R_8\varepsilon+R_{10}\varepsilon.
+\]
+
+Sustituyendo:
+
+\[
+R_{11}
+=
+(0+\varepsilon)1+(0+\varepsilon).
+\]
+
+Factorizando:
+
+\[
+R_{11}
+=
+(0+\varepsilon)(1+\varepsilon).
+\]
+
+Además:
+
+\[
+R_{12}=R_5\varepsilon,
+\qquad
+R_{13}=R_{12}\varepsilon.
+\]
+
+Por tanto:
+
+\[
+R_{12}=0+\varepsilon,
+\qquad
+R_{13}=0+\varepsilon.
+\]
+
+El estado $q_{14}$ recibe las ramas provenientes de $q_{11}$ y $q_{13}$:
+
+\[
+R_{14}
+=
+R_{11}\varepsilon+R_{13}\varepsilon.
+\]
+
+Sustituyendo:
+
+\[
+R_{14}
+=
+(0+\varepsilon)(1+\varepsilon)+(0+\varepsilon).
+\]
+
+Factorizando:
+
+\[
+R_{14}
+=
+(0+\varepsilon)
+\left[(1+\varepsilon)+\varepsilon\right].
+\]
+
+Como $\varepsilon+\varepsilon=\varepsilon$:
+
+\[
+\boxed{
+R_{14}=(0+\varepsilon)(1+\varepsilon)=0?1?
+}
+\]
+
+\subsection*{3. Aplicación del Lema de Arden}
+
+Las ecuaciones de los estados $q_{15}$ y $q_{16}$ son:
+
+\[
+R_{15}=R_{14}\varepsilon+R_{16}\varepsilon,
+\]
+
+\[
+R_{16}=R_{15}0.
+\]
+
+Simplificando la primera ecuación:
+
+\[
+R_{15}=R_{14}+R_{16}.
+\]
+
+Sustituyendo $R_{16}=R_{15}0$:
+
+\[
+R_{15}=R_{14}+R_{15}0.
+\]
+
+Esta ecuación tiene la forma:
+
+\[
+R=Q+RP,
+\]
+
+donde:
+
+\[
+Q=R_{14},
+\qquad
+P=0.
+\]
+
+Aplicando el Lema de Arden:
+
+\[
+R_{15}=R_{14}0^*.
+\]
+
+Sustituyendo $R_{14}$:
+
+\[
+R_{15}
+=
+(0+\varepsilon)(1+\varepsilon)0^*.
+\]
+
+Después:
+
+\[
+R_{16}=R_{15}0
+=
+(0+\varepsilon)(1+\varepsilon)0^*0.
+\]
+
+\subsection*{4. Estado final}
+
+El estado final $q_{17}$ se alcanza desde $q_{14}$ o desde $q_{16}$:
+
+\[
+R_{17}
+=
+R_{14}\varepsilon+R_{16}\varepsilon.
+\]
+
+Por tanto:
+
+\[
+R_{17}
+=
+R_{14}+R_{14}0^*0.
+\]
+
+Factorizando:
+
+\[
+R_{17}
+=
+R_{14}(\varepsilon+0^*0).
+\]
+
+Como:
+
+\[
+\varepsilon+0^*0=0^*,
+\]
+
+se obtiene:
+
+\[
+R_{17}=R_{14}0^*.
+\]
+
+Finalmente:
+
+\[
+\boxed{
+R_f=(0\mid\varepsilon)(1\mid\varepsilon)0^*
+}
+\]
+
+o usando el operador opcional:
+
+\[
+\boxed{
+R_f=0?1?0^*
+}
+\]
+
+La forma mostrada en el laboratorio es equivalente:
+
+\[
+\boxed{
+R_f=0?(1?)?0^*
+}
+\]
+
+\section*{Respuesta final}
+
+La expresión regular generada por el autómata es:
+
+\[
+\boxed{0?(1?)?0^*}
+\]
+
+\end{document}
